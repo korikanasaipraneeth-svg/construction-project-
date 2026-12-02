@@ -1,0 +1,36 @@
+# Dependencies & build outputs
+node_modules
+.next
+out
+build
+*.tsbuildinfo
+next-env.d.ts
+
+# Git & IDE
+.git
+.gitignore
+.idea
+.vscode
+
+# Environment & Secrets (NEVER bake secrets into Docker images)
+.env
+.env.*
+!.env.example
+
+# Local runtime storage & database dumps
+storage
+backups
+
+# Non-web / audit / documentation artifacts
+flutter_version
+mobile
+ANURADHA_CONSTRUCTION_AUDIT
+audit_reports
+docs
+tests
+*.md
+!README.md
+intro.mp4
+intro2.mp4
+extract_vision_frames.py
+proxy-3001.js
