@@ -1,0 +1,35 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Environment & Secrets
+.env
+.env*.local
+.env.production
+
+# Local file storage & DB backups
+/storage/
+/backups/
+
+# Debug & Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+
+# IDE & Flutter build artifacts
+.idea/
+/flutter_version/build/
+/flutter_version/.dart_tool/

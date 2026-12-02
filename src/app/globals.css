@@ -1,0 +1,332 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* ── LUCIDA LUXURY CALLIGRAPHY & EDITORIAL SYSTEM ── */
+.font-lucida {
+  font-family: 'Lucida Calligraphy', 'Lucida Handwriting', 'Italianno', 'Cormorant Garamond', cursive, serif !important;
+}
+
+.font-lucida-bright {
+  font-family: 'Lucida Bright', 'Lucida Calligraphy', 'Cormorant Garamond', Georgia, serif !important;
+}
+
+.font-lucida-sans {
+  font-family: 'Lucida Sans', 'Lucida Grande', 'Plus Jakarta Sans', var(--font-inter), sans-serif !important;
+}
+
+:root {
+  --font-inter: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-manrope: 'Manrope', 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --border-subtle: rgba(11, 31, 58, 0.08);
+  --border-gold: rgba(212, 167, 44, 0.35);
+  --text-primary: #0B1F3A;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+  --accent-gold: #D4A72C;
+  --accent-gold-light: #F5E3A1;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+}
+
+.dark {
+  --bg-primary: #06101E;
+  --bg-secondary: #0B1F3A;
+  --bg-card: rgba(11, 31, 58, 0.85);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(212, 167, 44, 0.4);
+  --text-primary: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --accent-gold: #D4A72C;
+  --accent-gold-light: #F5E3A1;
+  --glass-bg: rgba(6, 16, 30, 0.88);
+}
+
+html {
+  scroll-behavior: auto;
+  font-family: var(--font-inter);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ribbon,
+  .animate-robot-float,
+  .animate-robot-shadow,
+  .animate-thruster,
+  .animate-eye-blink,
+  .animate-robot-wave,
+  .animate-antenna-pulse,
+  .animate-heart-pulse {
+    animation: none !important;
+  }
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-panel-gold {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-gold);
+}
+
+/* Cafe 3D Scroll Shimmer & Progress Bar Keyframes */
+@keyframes preloader-shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@keyframes preloader-bar {
+  0%   { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes preloader-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes story-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F5E3A1 0%, #D4A72C 50%, #B88E1E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #D4A72C 0%, #B88E1E 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06101E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1D3F70;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A72C;
+}
+
+/* 3D cylindrical carousel perspective container */
+.carousel-3d-scene {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+/* Wave ribbon marquee */
+@keyframes ribbonScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ribbon {
+  display: flex;
+  width: max-content;
+  animation: ribbonScroll 35s linear infinite;
+}
+
+.animate-ribbon:hover {
+  animation-play-state: paused;
+}
+
+/* OTP Verification Animations */
+@keyframes otp-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.animate-otp-shake {
+  animation: otp-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.65); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ── 3D CUTE BABY ROBOT ANIMATIONS ── */
+@keyframes robot-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2.5deg);
+  }
+}
+
+.animate-robot-float {
+  animation: robot-float 3.5s ease-in-out infinite;
+}
+
+@keyframes robot-shadow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: scale(0.72);
+    opacity: 0.14;
+  }
+}
+
+.animate-robot-shadow {
+  animation: robot-shadow 3.5s ease-in-out infinite;
+}
+
+@keyframes thruster-pulse {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(0.85) translateY(2px);
+    opacity: 0.55;
+  }
+}
+
+.animate-thruster {
+  animation: thruster-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes eye-blink {
+  0%, 88%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  91% {
+    transform: scaleY(0.08);
+  }
+}
+
+.animate-eye-blink {
+  animation: eye-blink 4.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes robot-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(18deg);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(16deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+.animate-robot-wave {
+  animation: robot-wave 2.2s ease-in-out infinite;
+  transform-origin: 75px 56px;
+}
+
+@keyframes robot-antenna-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+.animate-antenna-pulse {
+  animation: robot-antenna-pulse 2.2s ease-in-out infinite;
+  transform-origin: 50px 7px;
+  will-change: transform, opacity;
+}
+
+@keyframes robot-heart-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+.animate-heart-pulse {
+  animation: robot-heart-pulse 2s ease-in-out infinite;
+  transform-origin: 50px 65px;
+  will-change: transform, opacity;
+}
