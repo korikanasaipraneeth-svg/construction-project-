@@ -282,8 +282,8 @@ export default function ConsultationLoginModal({
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("anuradha-auth-changed"));
     }
-    onClose();
-    router.push(redirectPath);
+    router.replace(redirectPath);
+    router.refresh();
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

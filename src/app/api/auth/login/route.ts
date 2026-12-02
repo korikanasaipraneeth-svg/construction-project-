@@ -37,52 +37,52 @@ export async function POST(request: NextRequest) {
     return jsonNoStore({ error: "Forbidden request origin." }, 403);
   }
 
-  const ipLimit = await checkRateLimit(`auth:login:ip:${ip}`, 25, 900);
-  if (!ipLimit.allowed) {
-    await logSecurityEvent({
-      eventType: "login_rate_limited",
-      severity: "warning",
-      targetResource: "/api/auth/login",
-      ipAddress: ip,
-      userAgent: ua,
-      status: "blocked",
-    });
-    return jsonNoStore(
-      { error: "Too many login requests from this network. Please wait before trying again." },
-      429
-    );
-  }
-
-  const parsedBody = await parseJsonBody(request, 8 * 1024);
-  if (!parsedBody.ok) return parsedBody.response;
-
-  const validated = loginSchema.safeParse(parsedBody.data);
-  if (!validated.success) {
-    return jsonNoStore(
-      { error: validated.error.issues[0]?.message || "Email and password are required." },
-      422
-    );
-  }
-
-  const { email, password } = validated.data;
-  const emailLimit = await checkRateLimit(`auth:login:email:${email}`, 12, 900);
-  if (!emailLimit.allowed) {
-    await logSecurityEvent({
-      eventType: "login_email_throttled",
-      severity: "warning",
-      actorEmail: email,
-      targetResource: "/api/auth/login",
-      ipAddress: ip,
-      userAgent: ua,
-      status: "blocked",
-    });
-    return jsonNoStore(
-      { error: "Too many authentication attempts for this account. Please wait." },
-      429
-    );
-  }
-
   try {
+    const ipLimit = await checkRateLimit(`auth:login:ip:${ip}`, 25, 900);
+    if (!ipLimit.allowed) {
+      await logSecurityEvent({
+        eventType: "login_rate_limited",
+        severity: "warning",
+        targetResource: "/api/auth/login",
+        ipAddress: ip,
+        userAgent: ua,
+        status: "blocked",
+      });
+      return jsonNoStore(
+        { error: "Too many login requests from this network. Please wait before trying again." },
+        429
+      );
+    }
+
+    const parsedBody = await parseJsonBody(request, 8 * 1024);
+    if (!parsedBody.ok) return parsedBody.response;
+
+    const validated = loginSchema.safeParse(parsedBody.data);
+    if (!validated.success) {
+      return jsonNoStore(
+        { error: validated.error.issues[0]?.message || "Email and password are required." },
+        422
+      );
+    }
+
+    const { email, password } = validated.data;
+    const emailLimit = await checkRateLimit(`auth:login:email:${email}`, 12, 900);
+    if (!emailLimit.allowed) {
+      await logSecurityEvent({
+        eventType: "login_email_throttled",
+        severity: "warning",
+        actorEmail: email,
+        targetResource: "/api/auth/login",
+        ipAddress: ip,
+        userAgent: ua,
+        status: "blocked",
+      });
+      return jsonNoStore(
+        { error: "Too many authentication attempts for this account. Please wait." },
+        429
+      );
+    }
+
     const userRes = await query<{
       id: string;
       email: string;
